@@ -255,9 +255,6 @@ engine = get_color_engine()
 ensure_default_image(dm)
 
 with st.sidebar:
-    st.markdown("### 🖼️ DIP Studio")
-    st.caption("DSC4019 • M.Tech Data Science • Non-DL Classical ML")
-
     if "nav_section" not in st.session_state:
         st.session_state["nav_section"] = "Dashboard"
     section = st.radio("Navigation", SECTIONS, index=SECTIONS.index(st.session_state["nav_section"]), label_visibility="collapsed")
