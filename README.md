@@ -104,18 +104,33 @@ gunicorn wsgi:app --bind 0.0.0.0:5000 --workers 1 --threads 4 --timeout 120
 
 ---
 
-## 5. Deployment on Render (Free Tier Friendly)
+## 5. Deployment on Streamlit Community Cloud (Recommended — Free Tier)
 
-Because this project intentionally uses **zero deep learning** (~17 MB model files, no PyTorch/CUDA), it runs comfortably inside Render's 512 MB free-tier RAM and CPU budget.
+This repository includes a complete Streamlit entrypoint ([`streamlit_app.py`](streamlit_app.py)) with all 18 sections reusing `core/`, plus a dark theme config (`.streamlit/config.toml`) and a bundled 24-pair unseen test demo subset (`sample_dataset/`, `632 KB`).
 
-Included configs:
-- `requirements.txt` — Minimal Flask + Gunicorn + OpenCV-headless + NumPy + SciPy + scikit-image + Pillow.
-- `wsgi.py` — Production WSGI entrypoint.
-- `Procfile` — `--workers 1 --threads 4` (keeps only one copy of the 17 MB exemplar bank in RAM).
-- `render.yaml` — Render blueprint with `/health` check and safe working dimension/batch caps.
-- `runtime.txt` — Python runtime pin (`python-3.12.8`).
+### Deploy Steps
+1. Open https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app** → **Yup, I have an app**.
+3. Fill in:
+   - **Repository:** `durajreddyj5/grayscale-images`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+4. (Optional) Under **Advanced settings**, choose Python `3.12`.
+5. Click **Deploy!** — Streamlit installs `requirements.txt` and launches the live app with the 16.97 MB classical ML models (`models/`) pre-loaded.
 
-> **Note for cloud hosting:** On Render, do not commit the full 7,129-image `Dataset/` folder if repo size is constrained; the core app, upload workflows, restoration, combined pipeline, Ridge ML, Exemplar KNN, Reference Transfer, and Levin (2004) Scribble Colorization all run purely from `models/exemplar_colorizer.npz` and `models/ridge_colorizer.npz` without needing the raw dataset images at inference time (only the Dataset Gallery and Welsh dataset-lookup need `Dataset/`).
+### Local Streamlit Run
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+### Alternative: Flask / Gunicorn (Local or Render)
+The full Flask backend (`app.py`, `wsgi.py`, `Procfile`, `render.yaml`) remains intact alongside Streamlit:
+```bash
+python app.py
+# or production WSGI:
+gunicorn wsgi:app --bind 0.0.0.0:5000 --workers 1 --threads 4 --timeout 120
+```
 
 ---
 
