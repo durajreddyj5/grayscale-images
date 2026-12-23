@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dsc4019-dip-restoration-colorization
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: MAX_WORKING_DIM
+        value: "640"
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: MAX_BATCH_SIZE
+        value: "16"

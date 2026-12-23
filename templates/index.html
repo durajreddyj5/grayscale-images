@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ meta.short_title }} — {{ meta.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">DIP Studio</div>
+          <div class="brand-sub">DSC4019 • M.Tech DS</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="nav-scroll" id="sidebarNav" aria-label="Main navigation">
+        <div class="nav-group-label">Overview</div>
+        <button class="nav-item active" data-section="dashboard"><span class="nav-dot"></span>Dashboard</button>
+        <button class="nav-item" data-section="upload"><span class="nav-dot"></span>Image Upload</button>
+
+        <div class="nav-group-label">Classical DIP</div>
+        <button class="nav-item" data-section="enhancement"><span class="nav-dot"></span>Image Enhancement</button>
+        <button class="nav-item" data-section="histogram"><span class="nav-dot"></span>Histogram Analysis</button>
+        <button class="nav-item" data-section="filtering"><span class="nav-dot"></span>Filtering</button>
+        <button class="nav-item" data-section="sharpening"><span class="nav-dot"></span>Sharpening</button>
+        <button class="nav-item" data-section="frequency"><span class="nav-dot"></span>Frequency Analysis</button>
+        <button class="nav-item" data-section="compression"><span class="nav-dot"></span>Compression</button>
+        <button class="nav-item" data-section="segmentation"><span class="nav-dot"></span>Segmentation</button>
+        <button class="nav-item" data-section="edges"><span class="nav-dot"></span>Edge Detection</button>
+        <button class="nav-item" data-section="morphology"><span class="nav-dot"></span>Morphological Operations</button>
+
+        <div class="nav-group-label">Analysis</div>
+        <button class="nav-item" data-section="features"><span class="nav-dot"></span>Feature Extraction</button>
+        <button class="nav-item" data-section="analytics"><span class="nav-dot"></span>Intelligent Analytics</button>
+
+        <div class="nav-group-label">Restoration &amp; Colorization</div>
+        <button class="nav-item nav-highlight" data-section="colorization"><span class="nav-dot"></span>AI Image Colorization</button>
+        <button class="nav-item nav-highlight" data-section="restoration"><span class="nav-dot"></span>Old Photo Restoration</button>
+        <button class="nav-item nav-highlight" data-section="pipeline"><span class="nav-dot"></span>Combined Restoration Pipeline</button>
+
+        <div class="nav-group-label">Assessment &amp; Info</div>
+        <button class="nav-item" data-section="evaluation"><span class="nav-dot"></span>Evaluation</button>
+        <button class="nav-item" data-section="about"><span class="nav-dot"></span>About Project</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="modelStatusPill">
+          <span class="pulse-dot"></span>
+          <span id="modelStatusText">Checking models…</span>
+        </div>
+        <div class="footer-note">Non-DL Classical ML • Read-only Dataset</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Integrated Digital Image Processing, Restoration &amp; Classical ML Colorization Platform</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="active-image-chip" id="activeImageChip" title="Active working image">
+            <img id="activeThumb" src="" alt="" class="hidden" />
+            <div class="chip-info">
+              <div class="chip-name" id="activeImageName">No image selected</div>
+              <div class="chip-meta" id="activeImageMeta">Upload or pick a dataset sample</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="quickPickDatasetBtn">Dataset Picker</button>
+          <button class="btn btn-primary btn-sm" id="quickUploadBtn">Upload</button>
+          <input type="file" id="globalFileInput" accept=".jpg,.jpeg,.png,.bmp,.webp,.tif,.tiff" class="hidden" />
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- 1. Dashboard -->
+        <section class="panel-view active" id="view-dashboard"></section>
+
+        <!-- 2. Image Upload -->
+        <section class="panel-view" id="view-upload"></section>
+
+        <!-- 3-13. Classical DIP & Analysis Views (rendered cleanly by JS from specs) -->
+        <section class="panel-view" id="view-enhancement"></section>
+        <section class="panel-view" id="view-histogram"></section>
+        <section class="panel-view" id="view-filtering"></section>
+        <section class="panel-view" id="view-sharpening"></section>
+        <section class="panel-view" id="view-frequency"></section>
+        <section class="panel-view" id="view-compression"></section>
+        <section class="panel-view" id="view-segmentation"></section>
+        <section class="panel-view" id="view-edges"></section>
+        <section class="panel-view" id="view-morphology"></section>
+        <section class="panel-view" id="view-features"></section>
+        <section class="panel-view" id="view-analytics"></section>
+
+        <!-- 14. AI Image Colorization (Non-DL Classical ML & Optimization) -->
+        <section class="panel-view" id="view-colorization"></section>
+
+        <!-- 15. Old Photo Restoration -->
+        <section class="panel-view" id="view-restoration"></section>
+
+        <!-- 16. Combined Restoration Pipeline -->
+        <section class="panel-view" id="view-pipeline"></section>
+
+        <!-- 17. Evaluation & Dataset Gallery -->
+        <section class="panel-view" id="view-evaluation"></section>
+
+        <!-- 18. About Project -->
+        <section class="panel-view" id="view-about"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dataset Picker Modal -->
+  <div class="modal-backdrop hidden" id="datasetModal" role="dialog" aria-modal="true" aria-labelledby="datasetModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="datasetModalTitle">Dataset Image Picker</h2>
+          <p class="muted" id="datasetModalSubtitle">Read-only access to Dataset/landscape Images — originals are never altered.</p>
+        </div>
+        <button class="btn-icon" id="datasetModalClose" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-toolbar">
+        <div class="seg-group" id="modalSplitTabs">
+          <button class="seg-btn active" data-split="test">Test (Unseen)</button>
+          <button class="seg-btn" data-split="val">Validation</button>
+          <button class="seg-btn" data-split="train">Train</button>
+          <button class="seg-btn" data-split="all">All Unique</button>
+        </div>
+        <input type="text" class="input" id="modalSearchInput" placeholder="Search filename (e.g. 120.jpg)" style="max-width:220px;" />
+        <div class="pager">
+          <button class="btn btn-secondary btn-sm" id="modalPrevBtn">← Prev</button>
+          <span class="muted mono" id="modalPageInfo">Page 1/1</span>
+          <button class="btn btn-secondary btn-sm" id="modalNextBtn">Next →</button>
+        </div>
+      </div>
+      <div class="picker-grid" id="modalPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Global Loading Overlay -->
+  <div class="loading-bar hidden" id="loadingBar"><div class="loading-bar-inner"></div></div>
+
+  <script>
+    window.__PROJECT_META__ = {{ meta | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/components.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

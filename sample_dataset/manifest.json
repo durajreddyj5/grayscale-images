@@ -1,0 +1,31 @@
+{
+  "description": "24 read-only unseen test sample pairs bundled for cloud demo when full Dataset/ is omitted.",
+  "split": "test",
+  "count": 24,
+  "files": [
+    "100.jpg",
+    "1290.jpg",
+    "1504.jpg",
+    "172.jpg",
+    "1938.jpg",
+    "2210.jpg",
+    "2504.jpg",
+    "2713.jpg",
+    "2936.jpg",
+    "3163.jpg",
+    "3435.jpg",
+    "3729.jpg",
+    "400.jpg",
+    "4260.jpg",
+    "458.jpg",
+    "4910.jpg",
+    "5107.jpg",
+    "5355.jpg",
+    "5678.jpg",
+    "5898.jpg",
+    "6097.jpg",
+    "6378.jpg",
+    "662.jpg",
+    "6938.jpg"
+  ]
+}

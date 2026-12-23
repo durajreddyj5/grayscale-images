@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-12-23 20:31:20",
+  "audit_duration_sec": 18.65,
+  "dataset_root": "Dataset",
+  "color_dir": "Dataset/landscape Images/color",
+  "gray_dir": "Dataset/landscape Images/gray",
+  "has_matching_gray_folder": true,
+  "total_color_images": 7129,
+  "total_gray_images": 7129,
+  "matching_pairs": 7129,
+  "color_only_count": 0,
+  "gray_only_count": 0,
+  "formats": {
+    ".jpg": 7129
+  },
+  "color_modes": {
+    "RGB": 7129
+  },
+  "gray_modes": {
+    "L": 7129
+  },
+  "corrupt_color_count": 0,
+  "corrupt_color": [],
+  "corrupt_gray_count": 0,
+  "corrupt_gray": [],
+  "size_mismatch_count": 0,
+  "size_mismatches": [],
+  "duplicate_count": 6,
+  "duplicate_pairs": [
+    {
+      "duplicate": "234.jpg",
+      "original": "2202.jpg",
+      "md5": "a878cdfd9de29964fb3a84e8dacd7034"
+    },
+    {
+      "duplicate": "3064.jpg",
+      "original": "1763.jpg",
+      "md5": "40be514c270413db4633722eccf50030"
+    },
+    {
+      "duplicate": "4252.jpg",
+      "original": "3827.jpg",
+      "md5": "2ae38911a2006f58fe5aa8e3d3a8cf99"
+    },
+    {
+      "duplicate": "5046.jpg",
+      "original": "5045.jpg",
+      "md5": "a687bd9f1e8ff567fb44e5ea081cb1ee"
+    },
+    {
+      "duplicate": "5778.jpg",
+      "original": "2833.jpg",
+      "md5": "25ea15ceafd51672152b5494d82678e0"
+    },
+    {
+      "duplicate": "928.jpg",
+      "original": "2797.jpg",
+      "md5": "9638ed015d3b5acd69e8f4123ffe8674"
+    }
+  ],
+  "valid_unique_images": 7123,
+  "unique_resolutions": 18,
+  "top_resolutions": [
+    {
+      "resolution": "150x150",
+      "count": 7106
+    },
+    {
+      "resolution": "150x76",
+      "count": 2
+    },
+    {
+      "resolution": "150x111",
+      "count": 2
+    },
+    {
+      "resolution": "150x141",
+      "count": 2
+    },
+    {
+      "resolution": "150x113",
+      "count": 2
+    },
+    {
+      "resolution": "150x81",
+      "count": 2
+    },
+    {
+      "resolution": "150x110",
+      "count": 2
+    },
+    {
+      "resolution": "150x134",
+      "count": 1
+    },
+    {
+      "resolution": "150x140",
+      "count": 1
+    },
+    {
+      "resolution": "150x100",
+      "count": 1
+    },
+    {
+      "resolution": "150x143",
+      "count": 1
+    },
+    {
+      "resolution": "150x124",
+      "count": 1
+    }
+  ],
+  "width_min_max": [
+    150,
+    150
+  ],
+  "height_min_max": [
+    72,
+    150
+  ],
+  "gray_consistency": {
+    "checked": 200,
+    "mean_mae_vs_bt601_gray": 0.147,
+    "mean_mae_vs_lab_l": 7.753,
+    "note": "Training uses CIE LAB L channel generated dynamically from RGB color ground truth so L, a, b remain perfectly aligned for LAB->RGB reconstruction. Existing gray/ files are preserved untouched and can be viewed in the Dataset Gallery."
+  },
+  "color_sample_stats": {
+    "sample_count": 300,
+    "mean_L_0_100": 47.03,
+    "mean_a_signed": -0.68,
+    "mean_b_signed": 0.77,
+    "mean_hsv_saturation_0_255": 86.59
+  },
+  "split_seed": 42,
+  "split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "split_counts": {
+    "train": 5698,
+    "val": 712,
+    "test": 713
+  },
+  "originals_modified": false,
+  "sample_files": [
+    "0.jpg",
+    "1.jpg",
+    "10.jpg",
+    "1001.jpg",
+    "1002.jpg",
+    "1003.jpg",
+    "1004.jpg",
+    "1006.jpg",
+    "1007.jpg",
+    "1008.jpg",
+    "101.jpg",
+    "1010.jpg",
+    "1005.jpg",
+    "1016.jpg",
+    "1040.jpg",
+    "1057.jpg",
+    "1072.jpg",
+    "1088.jpg",
+    "100.jpg",
+    "1000.jpg",
+    "1009.jpg",
+    "1012.jpg",
+    "1020.jpg",
+    "1023.jpg",
+    "1038.jpg",
+    "1045.jpg",
+    "105.jpg",
+    "1055.jpg",
+    "1066.jpg",
+    "1069.jpg"
+  ]
+}
